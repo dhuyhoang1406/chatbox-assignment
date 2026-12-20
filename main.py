@@ -1,3 +1,4 @@
+import argparse
 import json
 from pathlib import Path
 
@@ -30,5 +31,20 @@ def scrape():
     print(f"Saved {len(docs)} articles to {output}")
 
 
+def main():
+    from src.orbit.uploader import sync
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "action", choices=["scrape", "sync", "run"], nargs="?", default="run"
+    )
+    args = parser.parse_args()
+    if args.action != "sync":
+        scrape()
+    if args.action != "scrape":
+        rows = json.loads((ROOT / "data/index.json").read_text())
+        sync([ROOT / "data/articles" / f"{row['id']}.md" for row in rows])
+
+
 if __name__ == "__main__":
-    scrape()
+    main()

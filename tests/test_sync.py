@@ -2,6 +2,36 @@ from unittest.mock import Mock
 
 import pytest
 
+from src.orbit import uploader
+
+
+def test_sync_retries_and_replacement(monkeypatch, tmp_path):
+    api = Mock()
+    monkeypatch.setattr(uploader, "gemini", api)
+    api.get_store.return_value = "store"
+    api.listing.return_value = []
+    path = tmp_path / "42.md"
+    path.write_text("first")
+    old = {"name": "old", "state": "STATE_ACTIVE"}
+    api.upload.return_value = old
+    assert uploader.sync([path])["added"] == 1
+    old["displayName"] = api.upload.call_args.args[1]
+    api.listing.return_value = [old]
+    assert uploader.sync([path])["skipped"] == 1
+    assert api.upload.call_count == 1
+
+    path.write_text("second")
+    api.upload.side_effect = RuntimeError("quota")
+    with pytest.raises(RuntimeError):
+        uploader.sync([path])
+    api.call.assert_not_called()
+
+    api.upload.side_effect = None
+    api.upload.return_value = {"name": "new"}
+    assert uploader.sync([path])["updated"] == 1
+    api.call.assert_called_once_with("DELETE", "old", params={"force": "true"})
+
+
 def test_gemini_pagination(monkeypatch):
     from src.orbit import gemini
 
