@@ -59,8 +59,7 @@ Gemini applies zero additional overlap.
 
 Hash each part independently. Upload missing parts and verify all replacements
 before deleting obsolete ones. Unchanged legacy articles stay intact until edited.
-A fresh local split produced 485 parts across 86 articles, trading more uploads
-for section context. `chunks_embedded` counts newly verified active Markdown
+The initial migration verified 485 active parts across 86 articles. `chunks_embedded` counts newly verified active Markdown
 parts, not internal vectors. `files_embedded` counts their completed articles.
 
 ## Verification
@@ -69,6 +68,8 @@ The local Docker rerun skipped all 86 unchanged articles and uploaded zero.
 In AI Studio Build, OptiBot answered “How do I add a YouTube video?” with
 five steps and cited [the source article](https://support.optisigns.com/hc/en-us/articles/360051014713).
 
-**Deployment pending.** Set the Actions secret `GEMINI_API_KEY` and publish the
-workflow on the default branch to enable scheduled and manual runs. The workflow
-writes a job summary and retains the log artifact for seven days.
+[Daily job logs](https://github.com/dhuyhoang1406/chatbox-assignment/actions/workflows/daily.yml) · [Verified run](https://github.com/dhuyhoang1406/chatbox-assignment/actions/runs/50646187073)
+
+The scheduled workflow uses the `GEMINI_API_KEY` Actions secret. Each run
+publishes totals and a seven-day `sync-log` artifact. The first manual run
+on GitHub skipped all 86 articles and uploaded zero parts.
