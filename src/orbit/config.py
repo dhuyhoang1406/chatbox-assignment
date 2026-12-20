@@ -34,6 +34,7 @@ ACTIVE_STATE = "STATE_ACTIVE"
 CHUNK_VERSION = 1
 MAX_WORDS = 512
 OVERLAP_WORDS = 0
+CONTEXT_WORDS = 50  # Local prose overlap only, independent of Gemini uploads.
 
 # A GET gets one initial attempt plus one retry per delay.
 RETRY_DELAYS_SECONDS = (1, 2)

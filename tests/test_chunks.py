@@ -27,10 +27,11 @@ def test_export_preserves_source_and_words():
         assert all(
             p.startswith(header) and len(p.decode().split()) <= MAX_WORDS for p in parts
         )
-        assert (
-            b" ".join(p[len(header) :] for p in parts).split()
-            == content[len(header) :].split()
-        )
+        # Heading paths, table headers and overlaps may repeat source words.
+        actual = iter(word for p in parts for word in p[len(header) :].decode().split())
+        assert all(
+            word in actual for word in content[len(header) :].decode().split()
+        ), path
 
 
 def test_resume_after_partial_upload(tmp_path, monkeypatch, capsys):
@@ -102,3 +103,34 @@ def test_upload_chunk_config(monkeypatch):
         "maxTokensPerChunk": MAX_WORDS,
         "maxOverlapTokens": 0,
     }
+
+
+def test_heading_path_and_fenced_heading():
+    source = "# Help\n\nArticle URL: https://example.org\n\n"
+    text = (
+        source
+        + "## Setup\n### Video\n"
+        + "word " * 520
+        + "\n\n```py\n# comment\n```\n## Audio\nMute"
+    )
+    parts = [x.decode() for x in split_article(text.encode())]
+    assert all("## Setup\n\n### Video" in x for x in parts[:-1])
+    assert "```py\n# comment\n```" in parts[-2]
+    assert "Setup" not in parts[-1] and "## Audio" in parts[-1]
+
+
+def test_sentence_overlap():
+    text = "A " * 474 + "end. Short sentence. " + "B " * 60
+    first, second = split_article(text.encode())
+    assert first.endswith(b"Short sentence.")
+    assert second.startswith(b"Short sentence. B")
+
+
+def test_table_and_steps():
+    header = "| Key | Value |\n| --- | --- |"
+    parts = split_article((header + "\n| A | B |" * 200).encode())
+    assert len(parts) > 1 and all(p.startswith(header.encode()) for p in parts)
+    steps = split_article(
+        ("1. " + "A " * 505 + "\n2. Click save.\n3. " + "B " * 20).encode()
+    )
+    assert len(steps) == 2 and all(b"2. Click save." in part for part in steps)
