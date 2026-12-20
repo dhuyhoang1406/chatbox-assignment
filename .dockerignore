@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!main.py
+!selection.txt
+!sections.txt
+!src/
+!src/**
+**/__pycache__/
