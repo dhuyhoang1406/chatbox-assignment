@@ -50,15 +50,18 @@ The original [69 IDs](selection.txt) missed newly published articles.
 Each run now scans all Zendesk pages for those IDs and new posts in
 [four sections](sections.txt). Articles leaving scope remain indexed.
 
-## Chunk logging
+## Chunking and delta sync
 
-For new or changed articles, Python packs paragraphs into Markdown parts
-of up to 512 whitespace-delimited words including the repeated title and URL.
-Long paragraphs split at word boundaries. Gemini uses the same limit with zero
-overlap. Each part uploads separately. `chunks_embedded` counts newly active
-parts, not internal vectors. `files_embedded` counts source articles completed
-this run. Retries skip active parts. Unchanged legacy files stay intact.
-A temporary Gemini store test indexed one article in two parts, then zero on rerun.
+Keep short articles whole. For longer ones, repeat the title, URL and heading
+path within 512 words. Prefer paragraphs, then sentences, then word boundaries.
+Repeat a short step or sentence only when it fits. Split tables repeat headers.
+Gemini applies zero additional overlap.
+
+Hash each part independently. Upload missing parts and verify all replacements
+before deleting obsolete ones. Unchanged legacy articles stay intact until edited.
+A fresh local split produced 485 parts across 86 articles, trading more uploads
+for section context. `chunks_embedded` counts newly verified active Markdown
+parts, not internal vectors. `files_embedded` counts their completed articles.
 
 ## Verification
 

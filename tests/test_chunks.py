@@ -134,3 +134,44 @@ def test_table_and_steps():
         ("1. " + "A " * 505 + "\n2. Click save.\n3. " + "B " * 20).encode()
     )
     assert len(steps) == 2 and all(b"2. Click save." in part for part in steps)
+
+
+def test_reuse_and_removal(monkeypatch, tmp_path):
+    path = tmp_path / "42.md"
+    a = "## A\n" + "a " * 300
+    b = "## B\n" + "b " * 300
+    c = "## C\n" + "c " * 300
+    api = Mock()
+    api.get_store.return_value = "store"
+    monkeypatch.setattr(uploader, "gemini", api)
+    docs = {}
+    api.listing.side_effect = lambda *_: list(docs.values())
+
+    def upload(store, label, part):
+        docs[label] = {"name": label, "displayName": label, "state": "STATE_ACTIVE"}
+        return docs[label]
+
+    api.upload.side_effect = upload
+    api.call.side_effect = lambda method, name, params: docs.pop(name)
+    for sections, expected, uploads in [
+        ([a, b, c], "added", 3),
+        ([a, b + "extra", c], "updated", 1),
+        ([a, c], "updated", 0),
+        ([c, a], "skipped", 0),
+    ]:
+        path.write_text("\n".join(sections))
+        api.upload.reset_mock()
+        assert uploader.sync([path])[expected] == 1
+        assert api.upload.call_count == uploads
+        assert len(docs) == len(sections)
+
+
+def test_complete_v1_is_kept():
+    content = b"hello"
+    base = "42-" + sha256(content).hexdigest()
+    existing = {f"{base}-v1-{i}-of-2.md": {} for i in (1, 2)}
+    assert uploader.desired_parts("42", content, existing).keys() == existing.keys()
+    existing.popitem()
+    assert all(
+        k.endswith("-v2.md") for k in uploader.desired_parts("42", content, existing)
+    )

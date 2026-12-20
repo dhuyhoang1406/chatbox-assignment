@@ -30,8 +30,8 @@ POLL_ATTEMPTS = 60
 POLL_INTERVAL_SECONDS = 2
 ACTIVE_STATE = "STATE_ACTIVE"
 
-# Bump the version when changing how Markdown parts are produced.
-CHUNK_VERSION = 1
+# Keep the local word budget aligned with the Gemini upload configuration.
+CHUNK_VERSION = 2
 MAX_WORDS = 512
 OVERLAP_WORDS = 0
 CONTEXT_WORDS = 50  # Local prose overlap only, independent of Gemini uploads.
