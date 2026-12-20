@@ -6,6 +6,7 @@ contains 86 articles, including the [YouTube guide](data/articles/360051014713.m
 
 ## Run locally
 
+[Runtime settings](src/orbit/config.py) cover paths, API limits, retries and chunking.
 Use Python 3.12 and host pip 22.3+ on Linux or macOS. Tests and scraping need no key.
 
 ```sh

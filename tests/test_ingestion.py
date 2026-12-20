@@ -6,7 +6,8 @@ import httpx
 import pytest
 
 from src.orbit.cleaner import render
-from src.orbit.scraper import START, fetch
+from src.orbit.config import ARTICLES_URL as START
+from src.orbit.scraper import fetch
 
 
 def test_cleaner():

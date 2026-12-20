@@ -2,7 +2,7 @@
 
 import re
 
-MAX_WORDS = 512
+from .config import MAX_WORDS
 
 
 def split_article(content: bytes) -> list[bytes]:

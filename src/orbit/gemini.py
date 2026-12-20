@@ -1,35 +1,24 @@
 import json
-import os
 import time
-from pathlib import Path
 
 import httpx
 
-from .chunking import MAX_WORDS
+from . import config
 from .network import request
-
-ROOT = Path(__file__).resolve().parents[2]
-BASE = "https://generativelanguage.googleapis.com"
 
 
 def call(method, path, **kwargs):
-    key = os.getenv("GEMINI_API_KEY") or os.getenv("API_KEY")
-    if not key and (ROOT / ".env").is_file():
-        for line in (ROOT / ".env").read_text().splitlines():
-            name, _, value = line.partition("=")
-            if name.strip() == "GEMINI_API_KEY":
-                key = value.strip().strip("\"'")
-                break
-    if not key:
-        raise SystemExit("Missing GEMINI_API_KEY")
-    url = BASE + (path if path.startswith("/") else "/v1beta/" + path)
+    key = config.api_key()
+    url = config.GEMINI_BASE + (
+        path if path.startswith("/") else f"/{config.API_VERSION}/{path}"
+    )
     try:
         response = request(
             httpx.request,
             method,
             url,
             headers={"x-goog-api-key": key},
-            timeout=60,
+            timeout=config.GEMINI_TIMEOUT_SECONDS,
             **kwargs,
         )
     except httpx.HTTPError as exc:
@@ -52,7 +41,7 @@ def listing(path, field):
 
 
 def get_store():
-    label = "orbit-support-en"
+    label = config.STORE_NAME
     stores = [
         s
         for s in listing("fileSearchStores", "fileSearchStores")
@@ -71,29 +60,29 @@ def upload(store, label, content):
             "displayName": label,
             "chunkingConfig": {
                 "whiteSpaceConfig": {
-                    "maxTokensPerChunk": MAX_WORDS,
-                    "maxOverlapTokens": 0,
+                    "maxTokensPerChunk": config.MAX_WORDS,
+                    "maxOverlapTokens": config.OVERLAP_WORDS,
                 }
             },
         }
     )
     op = call(
         "POST",
-        f"/upload/v1beta/{store}:uploadToFileSearchStore",
+        f"/upload/{config.API_VERSION}/{store}:uploadToFileSearchStore",
         files=[
             ("metadata", (None, metadata, "application/json")),
             ("file", (label, content, "text/markdown")),
         ],
     )
-    for _ in range(60):
+    for _ in range(config.POLL_ATTEMPTS):
         if op.get("done"):
             break
-        time.sleep(2)
+        time.sleep(config.POLL_INTERVAL_SECONDS)
         op = call("GET", op["name"])
     if not op.get("done") or op.get("error"):
         raise RuntimeError(f"Indexing pending or failed: {op.get('error', label)}")
     name = op["response"]["documentName"]
     doc = call("GET", name)
-    if doc.get("state") != "STATE_ACTIVE" or doc.get("displayName") != label:
+    if doc.get("state") != config.ACTIVE_STATE or doc.get("displayName") != label:
         raise RuntimeError(f"Document not verified: {name}")
     return doc

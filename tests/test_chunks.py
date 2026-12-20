@@ -6,7 +6,8 @@ from unittest.mock import Mock
 import pytest
 
 from src.orbit import gemini, uploader
-from src.orbit.chunking import MAX_WORDS, split_article
+from src.orbit.chunking import split_article
+from src.orbit.config import MAX_WORDS
 
 
 @pytest.mark.parametrize("size", [1, 512, 513, 1024, 1025])

@@ -2,10 +2,8 @@ from urllib.parse import urlsplit
 
 import httpx
 
+from . import config
 from .network import request
-
-HOST = "support.optisigns.com"
-START = f"https://{HOST}/api/v2/help_center/en-us/articles.json?per_page=100"
 
 
 def fetch(
@@ -13,12 +11,12 @@ def fetch(
 ) -> dict[int, dict]:
     found = {}
     seen = set()
-    url = START
+    url = config.ARTICLES_URL
     while url:
         if (
             url in seen
             or urlsplit(url).scheme != "https"
-            or urlsplit(url).hostname != HOST
+            or urlsplit(url).hostname != config.ZENDESK_HOST
         ):
             raise ValueError(f"Invalid pagination URL: {url}")
         seen.add(url)

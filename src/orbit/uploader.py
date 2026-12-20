@@ -2,10 +2,12 @@ import hashlib
 import json
 import re
 
-from . import gemini
+from . import config, gemini
 from .chunking import split_article
 
-MANAGED = re.compile(r"([0-9]+)-[a-f0-9]{64}(?:-v1-\d+-of-\d+)?\.md")
+MANAGED = re.compile(
+    rf"([0-9]+)-[a-f0-9]{{64}}(?:-v{config.CHUNK_VERSION}-\d+-of-\d+)?\.md"
+)
 
 
 def sync(paths):
@@ -30,7 +32,7 @@ def sync(paths):
                 raise ValueError(f"Invalid article: {path}")
             base = f"{path.stem}-{hashlib.sha256(content).hexdigest()}"
             old = versions.get(path.stem, [])
-            if any(d.get("state") != "STATE_ACTIVE" for d in old):
+            if any(d.get("state") != config.ACTIVE_STATE for d in old):
                 raise RuntimeError(f"Check inactive document for {path.name}")
             existing = {d["displayName"]: d for d in old}
             # Keep unchanged single-file uploads made before explicit chunking.
@@ -40,7 +42,7 @@ def sync(paths):
             else:
                 parts = split_article(content)
                 wanted = {
-                    f"{base}-v1-{i}-of-{len(parts)}.md": part
+                    f"{base}-v{config.CHUNK_VERSION}-{i}-of-{len(parts)}.md": part
                     for i, part in enumerate(parts, 1)
                 }
             missing = wanted.keys() - existing.keys()
