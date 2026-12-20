@@ -1,0 +1,69 @@
+18823504383891 # OptiSigns - Getting Started Guide
+37966066335891 # Getting Started with an OptiSigns Free Trial
+360016374813 # Set Up, Add, or Unpair a Screen
+360016247974 # How to Upload & Manage Your Files/ Assets
+360025661053 # How Can I Remove/Delete Uploaded Files or Assets?
+360043670633 # Organizing your files, assets, playlists and schedules by using Folders
+28295104605843 # How to Create & Use Playlists
+28295074995859 # How to Manage and Edit Your Playlist Settings
+4404616139411 # Add 1 or multiple assets to many playlists at the same time
+1500001561861 # How to mix playlists and maintain screen time share with OptiSigns Content Rotation App
+360043621953 # How to Create and Use Nested Playlists
+4472060158355 # How to get the list of playlists where the asset is used
+20062273670163 # How to Control and Schedule Playlist Items
+20879903340947 # How to Use Content Tags in The Playlist
+21708242980755 # Sharing Playlists and Folders with External Users
+360016981853 # Creating and Using Schedules with OptiSigns
+360040943374 # Assign Default Content for Schedules
+28598173096723 # How To Create and Use Operational Schedules (HDMI-CEC, RS-232)
+48241081473043 # Operational Schedule Troubleshooting
+360051014713 # How to Use YouTube with OptiSigns
+360059386254 # How to Use the YouTube Playlist App with OptiSigns
+360051014773 # Show YouTube video's subtitle/closed caption
+1500002131621 # How to use YouTube Live with OptiSigns
+360060284174 # How to use YouTube Live Schedule with OptiSigns
+360060202914 # How to use YouTube Channel with OptiSigns
+48626115821459 # How to Use the YouTube Dashboard App
+360026559573 # How to Create and Use the Split Screen App
+42087942047379 # Getting Started with Designer
+42526907045651 # Photos, GIFs, and QR Codes in Designer
+360039264133 # How to create and use QR Code, Call To Action app
+4414355658899 # How to Use Microsoft PowerPoint with OptiSigns
+360034219593 # PowerPoint Transition and Animation effect
+360033693534 # PowerPoint Resolution, Size for use with Digital Signage
+360050642833 # How to Use Google Slides with OptiSigns
+360016375573 # How to use published Google Slides with OptiSigns (old way)
+360024310813 # How to use a PDF with OptiSigns
+360049518313 # How to Use the Google Drive App
+360017964153 # How to Use Weather Apps in OptiSigns
+6757989639827 # How to Use the Weather Alert App
+4408052029587 # How to Use Weather Apps Based on Device Location
+17112492659475 # Display PowerPoint/Google Slides in whole screen when casting from MacBook Pro
+4411956075027 # Clean install OptiSigns on Raspberry Pi/Linux
+1500009382101 # Install/Update OptiSigns player on RPi via script
+1500005467601 # Clean install of OptiSigns Player on Windows
+360039566974 # Install OptiSigns as Channel or App on Roku
+6636047009427 # How to install OptiSigns Player on Apple TV
+14726570281875 # Installing OptiSigns on Samsung Tizen Smart TVs
+1500008112642 # How to install OptiSigns Player on Android Boxes
+1500011891542 # How to Install OptiSigns as an APK File on Android Devices
+360055549854 # Pre-configure Wi-Fi with OptiSigns devices
+360056655633 # How to Change Time Zone on Your Raspberry Pi device
+360056627833 # How To Connect To WiFi For Raspberry Pi
+360016380053 # How to Check WiFi Signal Strength on the Amazon Fire TV Stick
+4409607912211 # How to setup WIFI with OptiSigns Admin mobile app on OptiSigns Pre-Configured Android Player
+360055486554 # Remotely Control and Command OptiSigns Devices
+30304278652563 # How to Use the Mobile App for Remote Control
+360016484473 # Why Does My Screen Show as "Offline" on the Web Portal?
+12498801963027 # Show Offline Indicator Feature
+40736654972563 # OptiSigns Pro/ProMax Player Troubleshooting Guide
+40147900639891 # OptiStick Troubleshooting Guide
+39488874989587 # Fixing Unexpected Screen Rotation & Incorrect Orientation with OptiSigns Android Stick
+36501302096915 # How to access the Troubleshooting page of the OptiSigns Player
+29238381023123 # How to Clear Cache on a BrightSign Player
+28424138317971 # Samsung Tizen TVs Troubleshooting Guide
+28421615261971 # Roku Troubleshooting guide
+27463953562899 # Amazon TV / FireStick Troubleshooting Guide
+4414553099667 # GraphQL API Tutorial: Pair and Assign Content to Screen
+4414558295955 # Tutorial: Create, Update, Add, Remove items from Playlists
+36558834998291 # Tutorial: Creating Schedules and Adding Schedule Items Using GraphQL
