@@ -5,6 +5,7 @@ from pathlib import Path
 
 import httpx
 
+from .chunking import MAX_WORDS
 from .network import request
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -65,7 +66,17 @@ def get_store():
 
 
 def upload(store, label, content):
-    metadata = json.dumps({"displayName": label})
+    metadata = json.dumps(
+        {
+            "displayName": label,
+            "chunkingConfig": {
+                "whiteSpaceConfig": {
+                    "maxTokensPerChunk": MAX_WORDS,
+                    "maxOverlapTokens": 0,
+                }
+            },
+        }
+    )
     op = call(
         "POST",
         f"/upload/v1beta/{store}:uploadToFileSearchStore",

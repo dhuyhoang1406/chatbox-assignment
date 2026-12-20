@@ -33,9 +33,7 @@ The goal was to run the demo without enabling paid services.
 - **OpenAI → Gemini File Search.** OpenAI prepaid billing would have required
   an upfront credit purchase. A one-article trial on Gemini’s free tier
   retrieved the YouTube guide with citations, so I used Gemini for all 86
-  articles. Gemini chunks each Markdown file automatically, keeping sources
-  separate. Its document API omitted chunk totals, so uploads report
-  `"chunks_embedded": "unavailable"`. Free-tier quotas still apply.
+  articles. Free-tier quotas still apply.
 - **Railway → [GitHub Actions](.github/workflows/daily.yml).** The Docker job
   exits after one run. Actions can schedule it and retain logs within the
   repository’s included allowance, avoiding a separate hosting budget.
@@ -50,6 +48,16 @@ The goal was to run the demo without enabling paid services.
 The original [69 IDs](selection.txt) missed newly published articles.
 Each run now scans all Zendesk pages for those IDs and new posts in
 [four sections](sections.txt). Articles leaving scope remain indexed.
+
+## Chunk logging
+
+For new or changed articles, Python packs paragraphs into Markdown parts
+of up to 512 whitespace-delimited words including the repeated title and URL.
+Long paragraphs split at word boundaries. Gemini uses the same limit with zero
+overlap. Each part uploads separately. `chunks_embedded` counts newly active
+parts, not internal vectors. `files_embedded` counts source articles completed
+this run. Retries skip active parts. Unchanged legacy files stay intact.
+A temporary Gemini store test indexed one article in two parts, then zero on rerun.
 
 ## Verification
 
