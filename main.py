@@ -9,12 +9,13 @@ from src.orbit.scraper import fetch
 ROOT = Path(__file__).resolve().parent
 
 
-def main():
+def scrape():
     lines = (ROOT / "selection.txt").read_text().splitlines()
     ids = {int(line.split("#")[0]) for line in lines if line.strip()}
-    with httpx.Client(timeout=30, transport=httpx.HTTPTransport(retries=2)) as client:
-        articles = fetch(client, ids)
-    docs = {key: render(articles[key]) for key in sorted(ids)}
+    with httpx.Client(timeout=30) as client:
+        sections = frozenset(map(int, (ROOT / "sections.txt").read_text().split()))
+        articles = fetch(client, ids, sections)
+    docs = {key: render(articles[key]) for key in sorted(articles)}
     output = ROOT / "data" / "articles"
     output.mkdir(parents=True, exist_ok=True)
     index = []
@@ -30,4 +31,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    scrape()

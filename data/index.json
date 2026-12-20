@@ -6,10 +6,22 @@
     "updated_at": "2026-11-25T17:57:49Z"
   },
   {
+    "id": 360016254994,
+    "title": "How to Display Vimeo Videos with OptiSigns",
+    "html_url": "https://support.optisigns.com/hc/en-us/articles/360016254994-How-to-Display-Vimeo-Videos-with-OptiSigns",
+    "updated_at": "2026-11-25T18:10:02Z"
+  },
+  {
     "id": 360016374813,
     "title": "Set Up, Add, or Unpair a Screen",
     "html_url": "https://support.optisigns.com/hc/en-us/articles/360016374813-Set-Up-Add-or-Unpair-a-Screen",
     "updated_at": "2026-11-25T18:01:47Z"
+  },
+  {
+    "id": 360016375153,
+    "title": "Assign content to your screens",
+    "html_url": "https://support.optisigns.com/hc/en-us/articles/360016375153-Assign-content-to-your-screens",
+    "updated_at": "2026-12-17T20:43:46Z"
   },
   {
     "id": 360016375573,
@@ -40,6 +52,12 @@
     "title": "How to Use Weather Apps in OptiSigns",
     "html_url": "https://support.optisigns.com/hc/en-us/articles/360017964153-How-to-Use-Weather-Apps-in-OptiSigns",
     "updated_at": "2026-11-25T18:01:07Z"
+  },
+  {
+    "id": 360019710493,
+    "title": "How to display Google Slide in Portrait Mode",
+    "html_url": "https://support.optisigns.com/hc/en-us/articles/360019710493-How-to-display-Google-Slide-in-Portrait-Mode",
+    "updated_at": "2026-11-25T18:03:44Z"
   },
   {
     "id": 360024310813,
@@ -102,6 +120,18 @@
     "updated_at": "2026-11-25T17:56:50Z"
   },
   {
+    "id": 360044614514,
+    "title": "There's no sounds output for my Raspberry Pi",
+    "html_url": "https://support.optisigns.com/hc/en-us/articles/360044614514-There-s-no-sounds-output-for-my-Raspberry-Pi",
+    "updated_at": "2026-12-15T17:52:07Z"
+  },
+  {
+    "id": 360046859534,
+    "title": "How to Use the Twitch App",
+    "html_url": "https://support.optisigns.com/hc/en-us/articles/360046859534-How-to-Use-the-Twitch-App",
+    "updated_at": "2026-12-18T19:35:06Z"
+  },
+  {
     "id": 360049518313,
     "title": "How to Use the Google Drive App",
     "html_url": "https://support.optisigns.com/hc/en-us/articles/360049518313-How-to-Use-the-Google-Drive-App",
@@ -124,6 +154,12 @@
     "title": "Show YouTube video's subtitle/closed caption",
     "html_url": "https://support.optisigns.com/hc/en-us/articles/360051014773-Show-YouTube-video-s-subtitle-closed-caption",
     "updated_at": "2026-09-14T11:06:00Z"
+  },
+  {
+    "id": 360053211594,
+    "title": "Set OptiSigns as ScreenSaver on Windows",
+    "html_url": "https://support.optisigns.com/hc/en-us/articles/360053211594-Set-OptiSigns-as-ScreenSaver-on-Windows",
+    "updated_at": "2026-11-25T16:57:04Z"
   },
   {
     "id": 360055486554,
@@ -150,10 +186,22 @@
     "updated_at": "2026-12-17T20:43:49Z"
   },
   {
+    "id": 360057146573,
+    "title": "Advanced: How to Manually Install & Activate OptiSigns Remote Agent on Linux or Raspberry Pi",
+    "html_url": "https://support.optisigns.com/hc/en-us/articles/360057146573-Advanced-How-to-Manually-Install-Activate-OptiSigns-Remote-Agent-on-Linux-or-Raspberry-Pi",
+    "updated_at": "2026-11-25T17:56:16Z"
+  },
+  {
     "id": 360059386254,
     "title": "How to Use the YouTube Playlist App with OptiSigns",
     "html_url": "https://support.optisigns.com/hc/en-us/articles/360059386254-How-to-Use-the-YouTube-Playlist-App-with-OptiSigns",
     "updated_at": "2026-12-17T20:43:21Z"
+  },
+  {
+    "id": 360060049534,
+    "title": "How to export high resolution canvas, template designs",
+    "html_url": "https://support.optisigns.com/hc/en-us/articles/360060049534-How-to-export-high-resolution-canvas-template-designs",
+    "updated_at": "2026-11-25T18:04:02Z"
   },
   {
     "id": 360060202914,
@@ -186,6 +234,12 @@
     "updated_at": "2026-11-25T20:02:43Z"
   },
   {
+    "id": 1500008008981,
+    "title": "How to enable SSH for your Raspberry Pi",
+    "html_url": "https://support.optisigns.com/hc/en-us/articles/1500008008981-How-to-enable-SSH-for-your-Raspberry-Pi",
+    "updated_at": "2026-12-17T20:43:39Z"
+  },
+  {
     "id": 1500008112642,
     "title": "How to install OptiSigns Player on Android Boxes",
     "html_url": "https://support.optisigns.com/hc/en-us/articles/1500008112642-How-to-install-OptiSigns-Player-on-Android-Boxes",
@@ -196,6 +250,18 @@
     "title": "Install/Update OptiSigns player on RPi via script",
     "html_url": "https://support.optisigns.com/hc/en-us/articles/1500009382101-Install-Update-OptiSigns-player-on-RPi-via-script",
     "updated_at": "2026-12-15T17:51:47Z"
+  },
+  {
+    "id": 1500009498782,
+    "title": "How to replace/update an existing asset (image, video, documents)",
+    "html_url": "https://support.optisigns.com/hc/en-us/articles/1500009498782-How-to-replace-update-an-existing-asset-image-video-documents",
+    "updated_at": "2026-11-25T16:57:01Z"
+  },
+  {
+    "id": 1500010436341,
+    "title": "Adjust the GPU memory on the Raspberry Pi",
+    "html_url": "https://support.optisigns.com/hc/en-us/articles/1500010436341-Adjust-the-GPU-memory-on-the-Raspberry-Pi",
+    "updated_at": "2026-09-28T17:02:14Z"
   },
   {
     "id": 1500011891542,
@@ -220,6 +286,18 @@
     "title": "How to setup WIFI with OptiSigns Admin mobile app on OptiSigns Pre-Configured Android Player",
     "html_url": "https://support.optisigns.com/hc/en-us/articles/4409607912211-How-to-setup-WIFI-with-OptiSigns-Admin-mobile-app-on-OptiSigns-Pre-Configured-Android-Player",
     "updated_at": "2026-11-25T18:05:32Z"
+  },
+  {
+    "id": 4410655948563,
+    "title": "How to use livestream.com app",
+    "html_url": "https://support.optisigns.com/hc/en-us/articles/4410655948563-How-to-use-livestream-com-app",
+    "updated_at": "2026-11-25T18:05:25Z"
+  },
+  {
+    "id": 4411743936147,
+    "title": "How to Connect to 802.1x Enterprise WiFi on Raspberry Pi",
+    "html_url": "https://support.optisigns.com/hc/en-us/articles/4411743936147-How-to-Connect-to-802-1x-Enterprise-WiFi-on-Raspberry-Pi",
+    "updated_at": "2026-11-25T17:25:15Z"
   },
   {
     "id": 4411956075027,
@@ -264,6 +342,12 @@
     "updated_at": "2026-11-25T18:04:42Z"
   },
   {
+    "id": 8369526604435,
+    "title": "How to use the Video Stream app",
+    "html_url": "https://support.optisigns.com/hc/en-us/articles/8369526604435-How-to-use-the-Video-Stream-app",
+    "updated_at": "2026-12-17T20:43:27Z"
+  },
+  {
     "id": 12498801963027,
     "title": "Show Offline Indicator Feature",
     "html_url": "https://support.optisigns.com/hc/en-us/articles/12498801963027-Show-Offline-Indicator-Feature",
@@ -274,6 +358,12 @@
     "title": "Installing OptiSigns on Samsung Tizen Smart TVs",
     "html_url": "https://support.optisigns.com/hc/en-us/articles/14726570281875-Installing-OptiSigns-on-Samsung-Tizen-Smart-TVs",
     "updated_at": "2026-11-25T18:00:46Z"
+  },
+  {
+    "id": 16364134190355,
+    "title": "How to use Streaming App with OptiSigns",
+    "html_url": "https://support.optisigns.com/hc/en-us/articles/16364134190355-How-to-use-Streaming-App-with-OptiSigns",
+    "updated_at": "2026-12-08T23:04:56Z"
   },
   {
     "id": 17112492659475,
@@ -304,6 +394,12 @@
     "title": "Sharing Playlists and Folders with External Users",
     "html_url": "https://support.optisigns.com/hc/en-us/articles/21708242980755-Sharing-Playlists-and-Folders-with-External-Users",
     "updated_at": "2026-12-17T20:43:09Z"
+  },
+  {
+    "id": 25127398699667,
+    "title": "How to add a QR Code in designs using OptiSigns’ Designer",
+    "html_url": "https://support.optisigns.com/hc/en-us/articles/25127398699667-How-to-add-a-QR-Code-in-designs-using-OptiSigns-Designer",
+    "updated_at": "2026-12-17T20:43:11Z"
   },
   {
     "id": 27463953562899,
@@ -412,5 +508,11 @@
     "title": "How to Use the YouTube Dashboard App",
     "html_url": "https://support.optisigns.com/hc/en-us/articles/48626115821459-How-to-Use-the-YouTube-Dashboard-App",
     "updated_at": "2026-11-25T17:03:44Z"
+  },
+  {
+    "id": 53497007807251,
+    "title": "Device Management and Mass Provisioning",
+    "html_url": "https://support.optisigns.com/hc/en-us/articles/53497007807251-Device-Management-and-Mass-Provisioning",
+    "updated_at": "2026-11-25T17:47:47Z"
   }
 ]

@@ -1,5 +1,5 @@
 import re
-from html import escape
+from html import escape, unescape
 
 from bs4 import BeautifulSoup
 from markdownify import markdownify
@@ -7,11 +7,16 @@ from markdownify import markdownify
 
 def render(item: dict) -> str:
     soup = BeautifulSoup(item["body"] or "", "html.parser")
-    for tag in soup.select("nav, script, style, footer, aside.ad, .ads, [role=navigation]"):
+    for tag in soup.select(
+        "nav, script, style, footer, aside.ad, .ads, [role=navigation]"
+    ):
         tag.decompose()
     for tag in soup.select("p, h2, h3"):
-        if re.match(r"OptiSigns is (?:the|a) leader in|^That[’']s all!?$",
-                    tag.get_text(" ", strip=True), re.I):
+        if re.match(
+            r"OptiSigns is (?:the|a) leader in|^That[’']s all!?$",
+            tag.get_text(" ", strip=True),
+            re.IGNORECASE,
+        ):
             tag.decompose()
 
     for frame in soup.select("iframe[src], video[src]"):
@@ -29,10 +34,25 @@ def render(item: dict) -> str:
             anchors[marker] = f'<a id="{escape(target)}"></a>'
             tag.insert_before(soup.new_string(f"\n\n{marker}\n\n"))
 
+    # Recover missing fragment anchors from an exact table-of-contents title.
+    headings = {h.get_text(strip=True): h for h in soup.select("h1,h2,h3,h4")}
+    for link in soup.select('a[href^="#"]'):
+        anchor = f'<a id="{escape(unescape(link["href"][1:]))}"></a>'
+        heading = headings.get(link.get_text(strip=True))
+        if heading and anchor not in anchors.values():
+            marker = f"ORBITANCHOR{len(anchors)}END"
+            anchors[marker] = anchor
+            heading.insert_before(soup.new_string(f"\n\n{marker}\n\n"))
+
     for img in soup.select("img[src]"):
         img["alt"] = img.get("alt") or "Screenshot"
-    body = markdownify(str(soup), heading_style="ATX", bullets="-",
-                       escape_underscores=False, table_infer_header=True).strip()
+    body = markdownify(
+        str(soup),
+        heading_style="ATX",
+        bullets="-",
+        escape_underscores=False,
+        table_infer_header=True,
+    ).strip()
     for marker, anchor in anchors.items():
         body = body.replace(marker, anchor)
     if not body:
